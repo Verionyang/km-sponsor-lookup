@@ -30,9 +30,10 @@ data/diffs/                  每月新增/移除公司明细（CSV）
    ```
 4. 启动网页：
    ```bash
-   streamlit run app/streamlit_app.py
+   python -m streamlit run app/streamlit_app.py
    ```
-   会自动在浏览器打开 `http://localhost:8501`。
+   会自动在浏览器打开 `http://localhost:8501`。（如果直接输入 `streamlit run ...` 提示找不到命令，
+   就是Scripts目录没加进PATH，用 `python -m streamlit run ...` 这种写法总是有效。）
 
 ## 部署（免费）
 
