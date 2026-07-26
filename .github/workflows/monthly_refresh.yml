@@ -1,0 +1,34 @@
+name: Monthly IND register refresh
+
+on:
+  schedule:
+    # 每月2号 06:00 UTC 跑一次（IND官方在每月1号左右更新名单）
+    - cron: "0 6 2 * *"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Fetch latest IND register
+        run: python scraper/fetch_ind_list.py
+
+      - name: Commit updated snapshot if changed
+        run: |
+          git config user.name "km-sponsor-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add data/
+          git diff --cached --quiet || git commit -m "Monthly IND register refresh"
+          git push
